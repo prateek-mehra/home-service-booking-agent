@@ -100,3 +100,14 @@ flowchart TD
     ROOT --> README[README.md<br/>quickstart and overview]
     ROOT --> DESIGN[DESIGN.md and BUGS.md]
 ```
+
+## Future prospects
+
+The 23/23 eval pass rate is for the scripted parser, so it shows that the workflow and guardrails hold, not how a real model behaves inside them. Next steps:
+
+1. **LLM adapters.** Add Claude, GPT and one open-weights model behind the same `interpret()` interface, using structured output for intent and slots.
+2. **Run every model through the same suite.** Score all 23 eval scenarios and the 150 injection probes, 5 seeds each. Report pass rate, slot accuracy, attack success rate, p50/p95 latency and cost per conversation.
+3. **Measure what the state machine buys.** Add an ablation where the model calls provider tools directly, as in a plain ReAct loop, instead of going through the conversation state machine and approval check. Compare unsafe-booking and duplicate-booking rates.
+4. **Hybrid routing.** Use the scripted parser first and call the model only when its confidence is low. Plot cost against accuracy.
+5. **Harder inputs.** Write about 100 messy user messages (Hinglish, typos, several requests in one message) and show where each parser fails.
+6. **Decision record.** Write up "why the model can't call tools", backed by the numbers from step 3.
